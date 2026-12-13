@@ -1,0 +1,73 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+#define MAX_N 50
+
+void sort_main_diagonal_desc(int n, int A[MAX_N][MAX_N], int B[MAX_N][MAX_N]) {
+    int diag[MAX_N];
+
+    /* Копіюємо A у B та збираємо елементи головної діагоналі */
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j < n; ++j) {
+            B[i][j] = A[i][j];
+        }
+        diag[i] = A[i][i];
+    }
+
+    /* Сортування елементів головної діагоналі за спаданням */
+    for (int i = 0; i < n - 1; ++i) {
+        for (int j = 0; j < n - 1 - i; ++j) {
+            if (diag[j] < diag[j + 1]) {
+                int tmp = diag[j];
+                diag[j] = diag[j + 1];
+                diag[j + 1] = tmp;
+            }
+        }
+    }
+
+    /* Записуємо відсортовану діагональ у матрицю B */
+    for (int i = 0; i < n; ++i) {
+        B[i][i] = diag[i];
+    }
+}
+
+void print_matrix(int n, int M[MAX_N][MAX_N], const char *name) {
+    printf("Матриця %s:\n", name);
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j < n; ++j) {
+            printf("%4d", M[i][j]);
+        }
+        printf("\n");
+    }
+    printf("\n");
+}
+
+int main(void) {
+    int n;
+    printf("Введіть розмір матриці N (1..%d): ", MAX_N);
+    if (scanf("%d", &n) != 1 || n <= 0 || n > MAX_N) {
+        printf("Некоректний розмір матриці.\n");
+        return 1;
+    }
+
+    srand((unsigned int)time(NULL));
+    int a = 10 + rand() % 6; /* випадкове число в діапазоні 10...15 */
+
+    int A[MAX_N][MAX_N];
+    int B[MAX_N][MAX_N];
+
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j < n; ++j) {
+            A[i][j] = rand() % (a + 1); /* випадкове число в діапазоні 0...a */
+        }
+    }
+
+    sort_main_diagonal_desc(n, A, B);
+
+    printf("Згенеровано a = %d\n\n", a);
+    print_matrix(n, A, "A");
+    print_matrix(n, B, "B");
+
+    return 0;
+}
